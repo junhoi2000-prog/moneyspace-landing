@@ -351,7 +351,14 @@ footer{padding:28px 0 48px;color:var(--mut);font-size:13px;text-align:center}
 
   // 유입 경로: 주소 뒤 ?utm_source=threads 같은 값을 함께 저장
   let source = 'direct';
-  try { const q = new URLSearchParams(location.search); source = q.get('utm_source') || (document.referrer ? new URL(document.referrer).hostname : 'direct'); } catch(e) {}
+  try {
+    const q = new URLSearchParams(location.search).get('utm_source');
+    const r = document.referrer ? new URL(document.referrer).hostname : '';
+    const ext = r && r !== location.hostname ? r : '';
+    const saved = localStorage.getItem('ms_src');
+    source = q || saved || ext || 'direct';
+    if (q) localStorage.setItem('ms_src', q); else if (ext && !saved) localStorage.setItem('ms_src', ext);
+  } catch(e) {}
 
   const f = document.getElementById('f'), err = document.getElementById('err'), sub = document.getElementById('sub');
   f.addEventListener('submit', async e => {
