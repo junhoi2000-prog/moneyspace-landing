@@ -68,6 +68,17 @@ h2{font-size:26px;font-weight:700;margin-bottom:8px}
 .kcard b{font-size:17px}
 .kcard span{font-size:14px;opacity:.75;margin-bottom:12px}
 .kcard .btn{background:#191600;color:#fee500}
+.feat{padding-top:36px}
+.feat .ask{margin-top:10px}
+.hero .creds{margin-bottom:4px}
+.fcard{display:grid;gap:6px;padding:18px;border-radius:18px;background:var(--soft);border:1px solid rgba(232,69,44,.55);text-decoration:none}
+.fcard:hover{border-color:var(--fire)}
+.fcard:focus-visible{outline:3px solid var(--fireink);outline-offset:2px}
+.fcard b{font-size:17px;line-height:1.35}
+.fcard small{font-size:14px;color:var(--mut);line-height:1.5}
+.fcard ul{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 8px;padding:0;list-style:none}
+.fcard li{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.fcard .go{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:14px;background:var(--fire);color:#fff;font-weight:700}
 </style>
 <style>
 .brand{display:flex;align-items:center;justify-content:center;gap:10px;padding-top:18px}
@@ -89,11 +100,19 @@ h2{font-size:26px;font-weight:700;margin-bottom:8px}
     <li><span>🏠</span><span>단기임대·에어비앤비·파티룸·호스텔 28개</span></li>
     <li><span>📚</span><span><a href="https://link.coupang.com/a/jbgHUn35wW" target="_blank" rel="noopener">《단기임대로 월급 두 배 만들기》</a> 저자</span></li>
   </ul>
-  <div class="cta">
-    <a class="btn main" href="#apply">소수정예 컨설팅 사전 신청</a>
-    <a class="btn sub" href="https://open.kakao.com/o/sTbIwNCh" target="_blank" rel="noopener">교육 문의 · 카카오톡</a>
-  </div>
 </header>
+
+<section class="wrap feat" aria-label="모집 중인 컨설팅">
+  <p class="eyebrow">11기 모집 중 · 1월 말 시작</p>
+  <h2>단기임대 소수정예 컨설팅</h2>
+  <a class="fcard" href="/consulting.html">
+    <b>물건 찾기부터 첫 수익까지 8주</b>
+    <small>매물 선정부터 계약, 오픈, 수익화까지 1:1로 함께해요. 기수당 12명 정도만 받아요.</small>
+    <ul><li>줌 OT</li><li>오프라인 강의 2회</li><li>과제 피드백 2회</li><li>쇼룸 방문</li></ul>
+    <span class="go">어떤 컨설팅인지 보고 신청하기 →</span>
+  </a>
+  <a class="btn sub ask" href="https://open.kakao.com/o/sTbIwNCh" target="_blank" rel="noopener">교육 문의 · 카카오톡</a>
+</section>
 
 <section class="wrap kakao">
   <p class="eyebrow">FREE COMMUNITY</p>
@@ -373,7 +392,7 @@ footer{padding:28px 0 48px;color:var(--mut);font-size:13px;text-align:center}
     if (v('website')) return; // 스팸 봇
     if (!ENDPOINT) { err.innerHTML = '아직 신청서가 연결되지 않았어요. <a href="'+BACKUP_FORM+'" target="_blank" rel="noopener">여기서 신청해 주세요</a>'; return; }
     sub.disabled = true; sub.textContent = '보내는 중...';
-    const body = new URLSearchParams({name:v('name'),phone:phone.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'),email:v('email'),status:v('status'),memo:v('memo'),source,agree:'Y'});
+    const body = new URLSearchParams({name:v('name'),phone:phone.replace(/(\d{3})(\d{3,4})(\d{4})/,'$1-$2-$3'),email:v('email'),status:v('status'),memo:v('memo'),source,page:'hub',agree:'Y'});
     try {
       await fetch(ENDPOINT, {method:'POST', mode:'no-cors', body});
       f.hidden = true; document.getElementById('done').hidden = false;
