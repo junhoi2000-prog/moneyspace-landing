@@ -358,7 +358,7 @@ footer{padding:28px 0 48px;color:var(--mut);font-size:13px;text-align:center}
     return `<a class="prod${p.hot?' hot':''}" href="${p.u}"${ext} aria-label="${p.t} · ${p.go}"><span class="ic" aria-hidden="true">${p.ic}</span><span><span class="tag">${p.tag}</span><h3>${p.t}</h3><p>${p.d}</p></span><span class="ar" aria-hidden="true">→</span></a>`;
   }).join('');
 
-  const ch = [['유튜브','https://www.youtube.com/channel/UC6iV6p_ig9-rM7Y4exZejcA'],['스레드','https://www.threads.net/@money_space_choii'],['인스타그램','https://www.instagram.com/choii_sajang/'],['블로그','https://blog.naver.com/junhoi2008'],['네이버 카페','https://cafe.naver.com/spacechoii']];
+  const ch = [['유튜브','https://www.youtube.com/channel/UC6iV6p_ig9-rM7Y4exZejcA'],['스레드','https://www.threads.com/@choii_sajang'],['인스타그램','https://www.instagram.com/choii_sajang/'],['블로그','https://blog.naver.com/junhoi2008'],['네이버 카페','https://cafe.naver.com/spacechoii']];
   document.getElementById('ch').innerHTML = ch.map(([n,u]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('');
 
   // 공간 사진 넘기기
