@@ -185,5 +185,13 @@ footer{padding:28px 0 48px;color:var(--mut);font-size:13px;text-align:center}
 </section>
 
 <footer class="wrap">협업 제안 junhoi2000@gmail.com<br>© 돈 버는 공간 최사장</footer>
+<script>
+try {
+  const q = new URLSearchParams(location.search).get('utm_source');
+  const r = document.referrer ? new URL(document.referrer).hostname : '';
+  const ext = r && r !== location.hostname ? r : '';
+  if (q) localStorage.setItem('ms_src', q); else if (ext && !localStorage.getItem('ms_src')) localStorage.setItem('ms_src', ext);
+} catch(e) {}
+</script>
 </body>
 </html>
